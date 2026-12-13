@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "HARP: Optimizing Learnable Frequencies through the Periodogram of the Residuals"
+type: software
+authors:
+  - name: "Anonymous Authors"
+license: MIT
+repository-code: "https://github.com/Hik289/manifold_latent"
+keywords:
+  - optimization
+  - learnable frequencies
+  - periodogram
+  - Fourier features
+  - harmonic regression
+  - Gauss-Newton geometry
+preferred-citation:
+  type: generic
+  title: "HARP: Optimizing Learnable Frequencies through the Periodogram of the Residuals"
+  authors:
+    - name: "Anonymous Authors"
+  year: 2027
+  notes: "Under review at ICML 2027"
