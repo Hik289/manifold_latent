@@ -39,10 +39,10 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><h3>24 / 24</h3><sub>synthetic tones found, with frequency errors at the Cramér–Rao bound</sub></td>
-    <td align="center" width="25%"><h3>−33%</h3><sub>geometric-mean forecast error against the best of seven baselines on 20 classic series</sub></td>
-    <td align="center" width="25%"><h3>+3.1 dB</h3><sub>mean PSNR over Adam on 15 periodic textures</sub></td>
-    <td align="center" width="25%"><h3>exact</h3><sub>invariance of the iterates to the unit and the origin of every input coordinate</sub></td>
+    <td align="center" valign="top" width="25%"><h3>24 / 24</h3><sub>synthetic tones found, with frequency errors at the Cramér–Rao bound</sub></td>
+    <td align="center" valign="top" width="25%"><h3>−33%</h3><sub>geometric-mean forecast error against the best of seven baselines on 20 classic series</sub></td>
+    <td align="center" valign="top" width="25%"><h3>+3.1 dB</h3><sub>mean PSNR over Adam, from the same initialization, on 15 periodic textures</sub></td>
+    <td align="center" valign="top" width="25%"><h3>exact</h3><sub>invariance of the iterates to the unit and the origin of every input coordinate</sub></td>
   </tr>
 </table>
 
@@ -179,7 +179,7 @@ hundred times smaller step for the frequencies (Adam-2s).
 </p>
 <p align="center"><sub><b>Figure 2. Controlled experiments.</b> <b>(a)</b> The same signal in other time units and origins. <b>(b)</b> Frequency errors in units of the Cramér–Rao standard deviation; crosses: tones not found. <b>(c)</b> HARP with one component removed.</sub></p>
 
-| Experiment | HARP | Adam | Adam+P | L-BFGS |
+| Experiment | HARP | Adam | Adam+P | L‑BFGS |
 | :-- | :-: | :-: | :-: | :-: |
 | Six tones, test MSE over eight time units and origins | **0.0109** (all eight) | 0.78 – 50 | 0.046 – 1.8 | 6.0 – 3.2·10⁴ |
 | Twenty-four tones: tones found | **24 / 24** | 6 / 24 | 19 / 24 | 5 / 24 |
@@ -196,12 +196,12 @@ on the standardized scale (lower is better).
 </p>
 <p align="center"><sub><b>Figure 3. Forecasts.</b> HARP (blue) and the best baseline for each series (dashed) in the test window (shaded), with their test MSE.</sub></p>
 
-| | **HARP** | Adam | RMSprop | SGD-N | Lion | L-BFGS | Adam+P | Adam-2s |
+| | **HARP** | Adam | RMSprop | SGD‑N | Lion | L‑BFGS | Adam+P | Adam‑2s |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| Geometric mean of the test MSE | **1.33** | 4.10 | 2.04 | 1.99 | 6.32 | 2.18 | 2.74 | 2.84 |
-| Mean rank (of 8) | **2.6** | 6.5 | 3.9 | 3.5 | 6.5 | 4.0 | 4.3 | 4.8 |
-| Series with the lowest error | **8** | 0 | 4 | 0 | 0 | 3 | 4 | 1 |
-| Series where HARP is >3% better / worse | – | 18 / 2 | 13 / 6 | 14 / 4 | 18 / 2 | 14 / 5 | 13 / 7 | 16 / 4 |
+| Geometric-mean test MSE ↓ | **1.33** | 4.10 | 2.04 | 1.99 | 6.32 | 2.18 | 2.74 | 2.84 |
+| Mean rank ↓ | **2.6** | 6.5 | 3.9 | 3.5 | 6.5 | 4.0 | 4.3 | 4.8 |
+| Best on (of 20 series) | **8** | 0 | 4 | 0 | 0 | 3 | 4 | 1 |
+| HARP better / worse (>3%) | – | 18&nbsp;/&nbsp;2 | 13&nbsp;/&nbsp;6 | 14&nbsp;/&nbsp;4 | 18&nbsp;/&nbsp;2 | 14&nbsp;/&nbsp;5 | 13&nbsp;/&nbsp;7 | 16&nbsp;/&nbsp;4 |
 
 HARP lowers the geometric-mean test MSE by 33% against the best baseline. Its largest gains come on long records
 with several periodicities (half-hourly electricity, monthly temperature, quarterly gas); its largest losses on short
@@ -211,7 +211,7 @@ records, where the extra units it finds model a change of the seasonal amplitude
 <summary><b>Test MSE on every series</b></summary>
 <br>
 
-| Series | **HARP** | Adam | RMSprop | SGD-N | Lion | L-BFGS | Adam+P | Adam-2s | HARP vs. best |
+| Series | **HARP** | Adam | RMSprop | SGD‑N | Lion | L‑BFGS | Adam+P | Adam‑2s | HARP vs. best |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | --: |
 | Air passengers | 1.56 | 5.91 | 1.67 | 1.67 | 3.22 | 1.73 | **0.817** | 2.06 | +91% |
 | CO₂, Mauna Loa | 0.937 | 2.80 | 2.38 | 2.24 | 2.18 | 2.38 | **0.738** | 1.10 | +27% |
@@ -249,12 +249,12 @@ uses the one configuration it selects on three tuning textures. PSNR in dB on th
 </p>
 <p align="center"><sub><b>Figure 4. Periodic textures.</b> Reconstructions from a quarter of the pixels, with their PSNR on the held-out pixels, and the spectrum of each patch with the frequencies of the live units of HARP (area proportional to the amplitude).</sub></p>
 
-| | **HARP** | Adam | RMSprop | SGD-N | Lion | L-BFGS | Adam+P | Adam-2s |
+| | **HARP** | Adam | RMSprop | SGD‑N | Lion | L‑BFGS | Adam+P | Adam‑2s |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| Mean PSNR (dB) | **19.78** | 16.70 | 16.46 | 15.97 | 16.30 | 16.56 | 19.74 | 18.48 |
-| Mean rank (of 8) | 2.5 | 4.9 | 5.5 | 7.3 | 6.7 | 4.5 | **1.3** | 3.3 |
-| Textures with the highest PSNR | 5 | 0 | 0 | 0 | 0 | 0 | **10** | 0 |
-| Textures where HARP is >0.13 dB better / worse | – | 13 / 2 | 13 / 2 | 15 / 0 | 13 / 0 | 13 / 2 | 4 / 8 | 9 / 0 |
+| Mean PSNR (dB) ↑ | **19.78** | 16.70 | 16.46 | 15.97 | 16.30 | 16.56 | 19.74 | 18.48 |
+| Mean rank ↓ | 2.5 | 4.9 | 5.5 | 7.3 | 6.7 | 4.5 | **1.3** | 3.3 |
+| Best on (of 15 textures) | 5 | 0 | 0 | 0 | 0 | 0 | **10** | 0 |
+| HARP better / worse (>0.13 dB) | – | 13&nbsp;/&nbsp;2 | 13&nbsp;/&nbsp;2 | 15&nbsp;/&nbsp;0 | 13&nbsp;/&nbsp;0 | 13&nbsp;/&nbsp;2 | 4&nbsp;/&nbsp;8 | 9&nbsp;/&nbsp;0 |
 
 HARP has the highest mean PSNR. It is better than Adam, RMSprop, SGD-N, Lion and L-BFGS on 13 to 15 of the 15
 textures, by 3.1 to 3.8 dB on average, and better than Adam-2s on 9 textures and worse on none. Adam+P, which starts
@@ -266,7 +266,7 @@ leak through the random mask; it gains most on 1.5.02 (+3.5 dB) and 1.4.08 (+1.1
 <summary><b>PSNR on every texture</b></summary>
 <br>
 
-| Texture | **HARP** | Adam | RMSprop | SGD-N | Lion | L-BFGS | Adam+P | Adam-2s | HARP vs. best |
+| Texture | **HARP** | Adam | RMSprop | SGD‑N | Lion | L‑BFGS | Adam+P | Adam‑2s | HARP vs. best |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | --: |
 | 1.1.05 | 19.18 | 19.32 | 19.32 | 18.82 | 19.22 | 19.30 | **19.67** | 19.23 | -0.50 dB |
 | 1.1.10 | 16.29 | 15.75 | 15.37 | 14.81 | 15.24 | 15.80 | **16.94** | 16.18 | -0.65 dB |
