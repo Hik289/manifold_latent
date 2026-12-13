@@ -32,7 +32,7 @@ def make_optimizer(name: str, model: torch.nn.Module, lr: float, wd: float = 0.0
     decoupled weight decay on non-frequency parameters (frequencies are never decayed)."""
     freq, rest = _split(model)
     groups = [{"params": rest, "weight_decay": wd}, {"params": freq, "weight_decay": 0.0}]
-    if name == "harp":
+    if name in ("harp", "harp_fft"):     # harp_fft: HARP from the periodogram initialization of adam_fft
         return HARP(model, lr=lr, weight_decay=wd, **harp_kw)
     if name in ("adam", "adam_fft", "adamw"):
         return torch.optim.AdamW(groups, lr=lr, weight_decay=wd)

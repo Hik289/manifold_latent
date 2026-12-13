@@ -89,10 +89,10 @@ def run(args):
     nyq = math.pi * (args.size - 1) / 2.0                     # rad per unit along each axis
     torch.manual_seed(args.init)
     model = FourierNet(args.m, args.head, args.width, sigma=args.sigma * nyq)
-    if args.opt in ("adam_fft", "adam_twospeed"):
+    if args.opt in ("adam_fft", "adam_twospeed", "harp_fft"):
         fft_init(model, xtr, ytr, k=min(args.m, args.fft_k), nu_max=nyq)
     kw = {}
-    if args.opt == "harp":
+    if args.opt in ("harp", "harp_fft"):
         kw = dict(freq_lr=args.freq_lr, trust=args.trust, exit_every=args.exit_every,
                   exit_stop=int(args.exit_until * args.epochs), nu_max=nyq, exit_alpha=args.exit_alpha,
                   park_alpha=args.park_alpha, floor=0.0, nuisance_degree=0, exit_max=args.exit_max,
@@ -121,11 +121,15 @@ def run(args):
                    test_psnr=te if math.isfinite(te) else -100.0, val=args.val,
                    exits=opt.fstate[0].get("exits", 0) if isinstance(opt, HARP) else 0)
     log.save(**summary)
-    if args.save_pred:
+    if args.save_pred:                                      # prediction on the full patch, frequencies, amplitudes
         with torch.no_grad():
             yy, xx = np.meshgrid(np.linspace(-1, 1, H), np.linspace(-1, 1, W), indexing="ij")
             full = model(torch.tensor(np.stack([yy.ravel(), xx.ravel()], 1), dtype=torch.float32)).view(H, W)
-        np.save(args.save_pred, full.numpy())
+            b = model.block
+            w = b.r_weight.detach()[0]
+            amp = (w[: b.m] ** 2 + w[b.m:] ** 2).sum(1).sqrt() if b.kind == "pair" else w.abs().sum(1)
+        np.savez(args.save_pred, pred=full.numpy(), freq=b.effective_frequencies()[0].numpy(), amp=amp.numpy(),
+                 train_psnr=tr, test_psnr=summary["test_psnr"])
     print(f"{args.image:8s} {args.head:6s} {args.opt:13s} lr={args.lr:g} wd={args.wd:g} train {tr:.2f} dB "
           f"test {te:.2f} dB exits={summary['exits']}")
     return summary

@@ -135,10 +135,10 @@ def run(args):
     nyq = math.pi / float(gaps[gaps > 0].median())
     model = HarmonicRegression(1, args.m, out=1, hidden=args.hidden, kind="pair", sigma=args.sigma * nyq,
                                trend_degree=args.trend)
-    if args.opt in ("adam_fft", "adam_twospeed"):
+    if args.opt in ("adam_fft", "adam_twospeed", "harp_fft"):
         fft_init(model, xtr, ytr, k=min(args.m, args.fft_k))
     kw = {}
-    if args.opt == "harp":
+    if args.opt in ("harp", "harp_fft"):
         kw = dict(freq_lr=args.freq_lr, trust=args.trust, exit_every=args.exit_every,
                   exit_stop=int(args.exit_until * args.epochs), nu_max=nyq, exit_alpha=args.exit_alpha,
                   park_alpha=args.park_alpha)

@@ -28,7 +28,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/harp_overview.png" width="100%" alt="Four panels. (a) The residual spectrum as a function of the frequency of a new unit, on a log scale, with a side lobe about every Rayleigh unit: gradient steps on a frequency climb the nearest side lobe (orange), while HARP sends the unit back to the apex, where its amplitude is zero, and brings it out at the highest peak (blue). (b) Under the Gauss-Newton metric a unit lives on a Euclidean cone whose radius is its amplitude and whose angle is its frequency in Rayleigh coordinates; two units at an angle below pi are joined by a straight segment, at a larger angle the shortest path runs through the apex. (c) Frequencies of 16 units trained on six hidden tones: Adam leaves them near their initial values (test MSE 2.65), HARP places a unit on every tone (test MSE 0.0080). (d) One iteration of HARP: gradients and window statistics, the centred and whitened base chart, the Adam step with a trust region and phase transport, and every K steps the merges, returns and exits through the apex.">
+  <img src="assets/harp_overview.png" width="100%" alt="Four panels. (a) The residual spectrum as a function of the frequency of a new unit, on a log scale, with a side lobe about every Rayleigh unit: gradient steps on a frequency climb the nearest side lobe (orange), while HARP sends the unit back to the apex, where its amplitude is zero, and brings it out at the highest peak (blue). (b) Under the Gauss-Newton metric a unit lives on a Euclidean cone whose radius is its amplitude and whose angle is its frequency in Rayleigh coordinates; two units at an angle below pi are joined by a straight segment, at a larger angle the shortest path runs through the apex. (c) Frequencies of 16 units trained on six hidden tones: Adam leaves them near their initial values (test MSE 2.65), HARP places a unit on every tone (test MSE 0.0080). (d) One iteration of HARP: gradients and window statistics, the centered and whitened base chart, the Adam step with a trust region and phase transport, and every K steps the merges, returns and exits through the apex.">
 </p>
 <p align="center"><sub><b>Figure 1. HARP at a glance.</b> <b>(a)</b> As a function of one frequency, the loss is the periodogram of the residuals, with a side lobe about every Rayleigh unit 2π/<i>T</i>. A gradient step climbs the nearest lobe; HARP goes through the apex to the highest peak. <b>(b)</b> Under the Gauss–Newton metric an oscillatory unit is a point of a Euclidean cone. <b>(c)</b> Frequencies of 16 units fitted to six hidden tones (dashed). <b>(d)</b> One iteration of HARP.</sub></p>
 
@@ -36,6 +36,15 @@
 > layers) in the Gauss–Newton geometry of a sum of sinusoids. Each unit lives on a Euclidean cone whose apex holds the
 > idle units. HARP takes Adam steps in the flat base of the cone, where they do not depend on the time unit or the time
 > origin, and moves units through the apex to the significant peaks of the residual periodogram.
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><h3>24 / 24</h3><sub>synthetic tones found, with frequency errors at the Cramér–Rao bound</sub></td>
+    <td align="center" width="25%"><h3>−33%</h3><sub>geometric-mean forecast error against the best of seven baselines on 20 classic series</sub></td>
+    <td align="center" width="25%"><h3>+3.1 dB</h3><sub>mean PSNR over Adam on 15 periodic textures</sub></td>
+    <td align="center" width="25%"><h3>exact</h3><sub>invariance of the iterates to the unit and the origin of every input coordinate</sub></td>
+  </tr>
+</table>
 
 ## Overview
 
@@ -81,7 +90,7 @@ The *window* is the empirical law of the inputs, with mean $`\bar x`$ and covari
 P(\nu)=\bigl\Vert\,\mathbb E\,\delta(x)\,e^{-i\nu^\top x}\bigr\Vert^2 .
 ```
 
-**The cone.** For squared error, the Gauss–Newton metric of one unit with amplitude $`r=|A|`$, centred phase
+**The cone.** For squared error, the Gauss–Newton metric of one unit with amplitude $`r=|A|`$, centered phase
 $`\varphi^c`$ and frequency $`\nu`$ is, up to leakage terms,
 
 ```math
@@ -93,12 +102,12 @@ $`d^2=\tfrac12\bigl(r_1^2+r_2^2-2r_1r_2\cos\min(d_B,\pi)\bigr)`$, so two units w
 about $`\sqrt3`$ Rayleigh units, are joined only through the apex $`r=0`$, and the steepest way out of the apex, with
 slope $`-\sqrt{2P(\nu)}`$, leads to the highest peak of the residual periodogram.
 
-**Adam in the base chart.** HARP centres the frequency gradient at the middle of the window, whitens it into
+**Adam in the base chart.** HARP centers the frequency gradient at the middle of the window, whitens it into
 Rayleigh coordinates, and takes an Adam step there:
 
 ```math
 \begin{aligned}
-\text{centred gradient}\qquad & g^c_j=\nabla_{\nu_j}\mathcal L-\bar x\,g_{\theta_j},\qquad
+\text{centered gradient}\qquad & g^c_j=\nabla_{\nu_j}\mathcal L-\bar x\,g_{\theta_j},\qquad
 g_{\theta_j}=\textstyle\sum_k\bigl(\beta_{jk}\,\partial_{\alpha_{jk}}\mathcal L-\alpha_{jk}\,\partial_{\beta_{jk}}\mathcal L\bigr)\\[3pt]
 \text{step}\qquad & \Delta\nu_j=-\eta\,L^{-\top}\,\mathrm{Adam}\bigl(L^{-1}g^c_j\bigr),\qquad \Vert L^\top\Delta\nu_j\Vert\le\Delta=0.25\ \text{rad}\\[3pt]
 \text{phase transport}\qquad & A_j\leftarrow A_j\,e^{-i\Delta\nu_j^\top\bar x}
@@ -118,12 +127,12 @@ kinds of moves, a stepwise regression on the cone:
 | **Exit** | Fisher's $`g`$ test finds a periodogram peak significant at level $`\alpha_{\rm in}`$ and it beats the weakest unit by a margin $`\tau=1`$ | an idle unit leaves the apex at the peak, with its least-squares amplitude |
 
 The *partial power* of a unit is the part of its output that the other units and the trend cannot reproduce, the
-Type-III sum of squares of stepwise regression. Since $`\alpha_{\rm in}<\alpha_{\rm out}`$, exits and returns cannot
-cycle. No exits are made in the last quarter of training.
+Type-III sum of squares of stepwise regression. Since $`\alpha_{\rm in}\ll\alpha_{\rm out}`$, exits and returns
+cannot cycle when the units are at least one Rayleigh unit apart. No exits are made in the last quarter of training.
 
 ## Theory
 
-Every statement is proved in the appendix of the paper, about 200 pages long.
+Every statement is proved in the appendix of the paper, which runs to more than 200 pages.
 
 | | Adam on raw frequencies | Adam from periodogram peaks | **HARP** |
 | :-- | :-: | :-: | :-: |
@@ -131,7 +140,7 @@ Every statement is proved in the appendix of the paper, about 200 pages long.
 | Phase–frequency conditioning ($`d=1`$, calendar time) | $`\kappa\ge1+\bar x^2/\sigma_x^2`$ | $`\kappa\ge1+\bar x^2/\sigma_x^2`$ | rate independent of $`\bar x`$, $`\Sigma`$ |
 | Leaves a side lobe | crosses about $`k`$ local optima | only at initialization | through the apex |
 | Idle units ($`r\to0`$) | frozen | frozen | exit at periodogram peaks |
-| False exits on white noise | – | – | at most $`\alpha_{\rm in}`$ per scan |
+| False exits on white noise | – | – | at most $`\alpha_{\rm in}`$ per scan of the independent ordinates |
 | Frequency error at a fit | – | – | Cramér–Rao bound |
 
 - **The cone.** Under the Gauss–Newton metric, a unit is a point of a Euclidean cone over a flat base; the cone is a
@@ -142,9 +151,11 @@ Every statement is proved in the appendix of the paper, about 200 pages long.
   the size of the window's leakage.
 - **Equivariance.** For $`x'=Mx+v`$ with $`M`$ diagonal, the iterates of HARP on $`(x',y)`$ compute the same function
   as those on $`(x,y)`$ at every step; the Cholesky factor transforms as $`L'=MLD`$, $`D=\mathrm{diag}(\mathrm{sign}\,M_{ii})`$.
-- **Moves.** An exit that passes the swap test lowers the loss by more than $`\tau\rho_j\pi_j`$; a scan on Gaussian
-  white noise makes a false exit with probability at most $`\alpha_{\rm in}`$; the moves are finite; for $`k`$
-  separated sinusoids the units that remain away from the apex converge to the $`k`$ true frequencies.
+- **Moves.** An exit that passes the swap test lowers the refitted loss by at least $`\tfrac\tau2\rho_j\pi_j`$; a
+  scan of the independent ordinates of Gaussian white noise makes a false exit with probability at most
+  $`\alpha_{\rm in}`$; for units at least one Rayleigh unit apart the moves cannot cycle and are finite; for $`k`$
+  separated sinusoids, with one exit per scan and an exit level that decreases with $`n`$, the units that remain away
+  from the apex converge to the $`k`$ true frequencies.
 - **Efficiency.** The least-squares fit is a fixed point of HARP, its frequencies are asymptotically normal with
   covariance $`2\sigma^2\Sigma^{-1}/(na_k^2)`$, the Cramér–Rao bound, and a Gauss–Newton step in the base chart
   contracts at a rate that depends on neither $`\bar x`$ nor $`\Sigma`$.
@@ -227,6 +238,63 @@ records, where the extra units it finds model a change of the seasonal amplitude
 
 </details>
 
+### Periodic textures
+
+Fifteen Brodatz textures (USC-SIPI, volume 1): a 128 × 128 patch is inpainted from a random quarter of its pixels
+by 128 two-dimensional Fourier features with a linear read-out, a two-dimensional harmonic regression. Each optimizer
+uses the one configuration it selects on three tuning textures. PSNR in dB on the held-out pixels (higher is better).
+
+<p align="center">
+  <img src="assets/harp_textures.png" width="100%" alt="Two textures in rows, 1.5.02 (a lattice of dark dots) and 1.4.08 (a brick wall). Columns: the observed quarter of the pixels; the reconstructions of Adam (12.4 and 13.9 dB), Adam started from the periodogram (20.5 and 23.0 dB) and HARP (24.0 and 24.1 dB, framed in blue); the full patch; and the log spectrum of the full patch with the live units of HARP as blue dots on its peaks.">
+</p>
+<p align="center"><sub><b>Figure 4. Periodic textures.</b> Reconstructions from a quarter of the pixels, with their PSNR on the held-out pixels, and the spectrum of each patch with the frequencies of the live units of HARP (area proportional to the amplitude).</sub></p>
+
+| | **HARP** | Adam | RMSprop | SGD-N | Lion | L-BFGS | Adam+P | Adam-2s |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Mean PSNR (dB) | **19.78** | 16.70 | 16.46 | 15.97 | 16.30 | 16.56 | 19.74 | 18.48 |
+| Mean rank (of 8) | 2.5 | 4.9 | 5.5 | 7.3 | 6.7 | 4.5 | **1.3** | 3.3 |
+| Textures with the highest PSNR | 5 | 0 | 0 | 0 | 0 | 0 | **10** | 0 |
+| Textures where HARP is >0.13 dB better / worse | – | 13 / 2 | 13 / 2 | 15 / 0 | 13 / 0 | 13 / 2 | 4 / 8 | 9 / 0 |
+
+HARP has the highest mean PSNR. It is better than Adam, RMSprop, SGD-N, Lion and L-BFGS on 13 to 15 of the 15
+textures, by 3.1 to 3.8 dB on average, and better than Adam-2s on 9 textures and worse on none. Adam+P, which starts
+from the 128 highest peaks of the periodogram of the observed pixels, is as good on average and better on 8 textures.
+HARP finds its peaks scan by scan in the residual periodogram, where the harmonics it has already fitted no longer
+leak through the random mask; it gains most on 1.5.02 (+3.5 dB) and 1.4.08 (+1.1 dB), shown in Figure 4.
+
+<details>
+<summary><b>PSNR on every texture</b></summary>
+<br>
+
+| Texture | **HARP** | Adam | RMSprop | SGD-N | Lion | L-BFGS | Adam+P | Adam-2s | HARP vs. best |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | --: |
+| 1.1.05 | 19.18 | 19.32 | 19.32 | 18.82 | 19.22 | 19.30 | **19.67** | 19.23 | -0.50 dB |
+| 1.1.10 | 16.29 | 15.75 | 15.37 | 14.81 | 15.24 | 15.80 | **16.94** | 16.18 | -0.65 dB |
+| 1.1.12 | 21.15 | 19.94 | 19.84 | 18.69 | 18.96 | 19.83 | **21.44** | 21.16 | -0.29 dB |
+| 1.2.04 | 14.68 | 11.46 | 11.53 | 11.52 | 11.44 | 11.58 | **14.87** | 14.12 | -0.19 dB |
+| 1.2.10 | 13.38 | 13.04 | 13.04 | 12.08 | 12.51 | 13.08 | **14.12** | 13.39 | -0.74 dB |
+| 1.2.12 | 14.71 | 14.08 | 14.00 | 13.23 | 13.42 | 13.98 | **14.80** | 14.64 | -0.09 dB |
+| 1.3.05 | 17.85 | 15.38 | 15.23 | 14.99 | 15.16 | 15.39 | **17.94** | 16.61 | -0.10 dB |
+| 1.3.10 | 17.45 | 18.00 | 17.67 | 17.16 | 17.56 | 17.78 | **18.22** | 17.50 | -0.77 dB |
+| 1.4.01 | 19.31 | 16.85 | 16.82 | 16.29 | 16.50 | 16.91 | **20.69** | 18.79 | -1.38 dB |
+| 1.4.04 | 24.26 | 19.81 | 19.81 | 19.20 | 19.69 | 19.86 | **24.58** | 22.83 | -0.32 dB |
+| 1.4.08 | **24.14** | 13.86 | 13.37 | 13.24 | 13.33 | 13.44 | 23.01 | 21.71 | +1.14 dB |
+| 1.4.09 | **22.87** | 16.37 | 16.38 | 16.50 | 16.38 | 16.43 | 22.36 | 20.30 | +0.51 dB |
+| 1.5.01 | **26.37** | 24.28 | 24.09 | 22.95 | 23.43 | 24.67 | 26.25 | 24.24 | +0.11 dB |
+| 1.5.02 | **24.04** | 12.43 | 10.42 | 9.90 | 11.58 | 10.21 | 20.49 | 15.97 | +3.54 dB |
+| 1.5.06 | **21.07** | 19.99 | 19.98 | 20.17 | 20.07 | 20.08 | 20.69 | 20.52 | +0.37 dB |
+
+<sub>PSNR in dB on the held-out pixels (higher is better; best in bold). Last column: difference between HARP and the best of the seven baselines for the texture.</sub>
+
+</details>
+
+### Cost
+
+On one CPU thread, the median run takes 56 s on a series and 372 s on a texture with HARP, against 13 s and 40 s with
+Adam and 86 s and 224 s with L-BFGS. Most of the extra time goes to the periodogram scans, which evaluate the
+periodogram directly so that the inputs may be irregular; on regular samples an FFT would bring a scan to
+$`O(n\log n)`$.
+
 ## Getting Started
 
 ### Installation
@@ -259,7 +327,7 @@ for step in range(2000):
     loss = ((pred - y) ** 2).mean()
     loss.backward(retain_graph=True)
     opt.probe(pred)              # one probe of the Gauss-Newton blocks of the units
-    opt.step()                   # Adam in the centred, whitened base chart, with phase transport
+    opt.step()                   # Adam in the centered, whitened base chart, with phase transport
     if opt.wants_exit():
         opt.exit_scan()          # merges, returns and exits through the apex
 ```
