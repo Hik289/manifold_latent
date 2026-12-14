@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>HARP: Optimizing Learnable Frequencies<br>through the Periodogram of the Residuals</h1>
+<h1>HARP: Optimizing Learnable Frequencies through the Residual Periodogram</h1>
 
 <p>
   <b>Anonymous Authors</b><br>
@@ -28,9 +28,9 @@
 </div>
 
 <p align="center">
-  <img src="assets/harp_overview.png" width="100%" alt="Four panels. (a) The residual spectrum as a function of the frequency of a new unit, on a log scale, with a side lobe about every Rayleigh unit: gradient steps on a frequency climb the nearest side lobe (orange), while HARP sends the unit back to the apex, where its amplitude is zero, and brings it out at the highest peak (blue). (b) Under the Gauss-Newton metric a unit lives on a Euclidean cone whose radius is its amplitude and whose angle is its frequency in Rayleigh coordinates; two units at an angle below pi are joined by a straight segment, at a larger angle the shortest path runs through the apex. (c) Frequencies of 16 units trained on six hidden tones: Adam leaves them near their initial values (test MSE 2.65), HARP places a unit on every tone (test MSE 0.0080). (d) One iteration of HARP: gradients and window statistics, the centered and whitened base chart, the Adam step with a trust region and phase transport, and every K steps the merges, returns and exits through the apex.">
+  <img src="assets/harp_overview.png" width="100%" alt="Three panels above a strip of four steps. (a) Gradient steps on a raw frequency: the loss of one frequency is a constant minus the residual periodogram, a ribbon with a side lobe every 2 pi over T; an orange sphere stalls in the nearest side lobe, while the true frequency sits at the bottom of a deep well. (b) HARP on the Euclidean cone: under the Gauss-Newton metric a unit is a point of a cone over a flat base; adaptive steps move units within the base, units far apart are joined only through the apex, where the idle units sit, and the steepest exit from the apex leads to the highest peak of the residual periodogram. (c) The residual periodogram: a unit exits at a peak that Fisher's g test finds significant. Bottom: one iteration of HARP, namely a step in the base chart, phase transport, a scan every K steps, and moves through the apex (exit, return, merge).">
 </p>
-<p align="center"><sub><b>Figure 1. HARP at a glance.</b> <b>(a)</b> As a function of one frequency, the loss is the periodogram of the residuals, with a side lobe about every Rayleigh unit 2π/<i>T</i>. A gradient step climbs the nearest lobe; HARP goes through the apex to the highest peak. <b>(b)</b> Under the Gauss–Newton metric an oscillatory unit is a point of a Euclidean cone. <b>(c)</b> Frequencies of 16 units fitted to six hidden tones (dashed). <b>(d)</b> One iteration of HARP.</sub></p>
+<p align="center"><sub><b>Figure 1. HARP at a glance.</b> <b>(a)</b> The loss of one raw frequency has a local optimum in every Rayleigh unit 2π/<i>T</i>, and gradient steps stay in the lobe where they start. <b>(b)</b> Under the Gauss–Newton metric, a unit is a point of a Euclidean cone: HARP steps in its flat base and moves units through the apex, where the idle units sit. <b>(c)</b> The steepest way out of the apex leads to the highest significant peak of the residual periodogram. <b>Bottom:</b> one iteration of HARP.</sub></p>
 
 > **TL;DR.** HARP trains the frequencies of oscillatory units (Fourier features, harmonic regression, sinusoidal
 > layers) in the Gauss–Newton geometry of a sum of sinusoids. Each unit lives on a Euclidean cone whose apex holds the
@@ -445,7 +445,7 @@ If you find HARP useful in your research, please cite:
 
 ```bibtex
 @misc{harp2027,
-  title  = {{HARP}: Optimizing Learnable Frequencies through the Periodogram of the Residuals},
+  title  = {{HARP}: Optimizing Learnable Frequencies through the Residual Periodogram},
   author = {{Anonymous Authors}},
   year   = {2027},
   note   = {Under review at the International Conference on Machine Learning (ICML)}

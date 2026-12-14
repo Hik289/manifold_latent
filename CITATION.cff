@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "HARP: Optimizing Learnable Frequencies through the Periodogram of the Residuals"
+title: "HARP: Optimizing Learnable Frequencies through the Residual Periodogram"
 type: software
 authors:
   - name: "Anonymous Authors"
@@ -15,7 +15,7 @@ keywords:
   - Gauss-Newton geometry
 preferred-citation:
   type: generic
-  title: "HARP: Optimizing Learnable Frequencies through the Periodogram of the Residuals"
+  title: "HARP: Optimizing Learnable Frequencies through the Residual Periodogram"
   authors:
     - name: "Anonymous Authors"
   year: 2027
