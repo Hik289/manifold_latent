@@ -1,0 +1,102 @@
+[
+ {
+  "data": "AirPassengers",
+  "harp_fft": 1.1050922870635986,
+  "harp_fft@": "lr=0.03,exit_alpha=0.001"
+ },
+ {
+  "data": "co2",
+  "harp_fft": 0.9873868227005005,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "nottem",
+  "harp_fft": 0.05880836769938469,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ },
+ {
+  "data": "sunspots",
+  "harp_fft": 3.73298978805542,
+  "harp_fft@": "lr=0.03,exit_alpha=0.001"
+ },
+ {
+  "data": "lynx",
+  "harp_fft": 0.8501449823379517,
+  "harp_fft@": "lr=0.003,exit_alpha=0.01"
+ },
+ {
+  "data": "UKgas",
+  "harp_fft": 0.3204171061515808,
+  "harp_fft@": "lr=0.03,exit_alpha=0.001"
+ },
+ {
+  "data": "USAccDeaths",
+  "harp_fft": 1.3246564865112305,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ },
+ {
+  "data": "ldeaths",
+  "harp_fft": 0.478380024433136,
+  "harp_fft@": "lr=0.03,exit_alpha=0.001"
+ },
+ {
+  "data": "UKDriverDeaths",
+  "harp_fft": 0.7768102884292603,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ },
+ {
+  "data": "taylor",
+  "harp_fft": 0.0533779039978981,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ },
+ {
+  "data": "gas",
+  "harp_fft": 21.251028060913086,
+  "harp_fft@": "lr=0.003,exit_alpha=0.01"
+ },
+ {
+  "data": "wineind",
+  "harp_fft": 1.5965118408203125,
+  "harp_fft@": "lr=0.003,exit_alpha=0.05"
+ },
+ {
+  "data": "a10",
+  "harp_fft": 0.49111664295196533,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ },
+ {
+  "data": "h02",
+  "harp_fft": 1.2690415382385254,
+  "harp_fft@": "lr=0.03,exit_alpha=0.001"
+ },
+ {
+  "data": "usmelec",
+  "harp_fft": 4.046003341674805,
+  "harp_fft@": "lr=0.01,exit_alpha=0.001"
+ },
+ {
+  "data": "ausbeer",
+  "harp_fft": 4.519467353820801,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ },
+ {
+  "data": "elecequip",
+  "harp_fft": 2.0072903633117676,
+  "harp_fft@": "lr=0.01,exit_alpha=0.001"
+ },
+ {
+  "data": "qauselec",
+  "harp_fft": 2.803325891494751,
+  "harp_fft@": "lr=0.03,exit_alpha=0.001"
+ },
+ {
+  "data": "JohnsonJohnson",
+  "harp_fft": 1.4475388526916504,
+  "harp_fft@": "lr=0.01,exit_alpha=0.001"
+ },
+ {
+  "data": "sunspot.year",
+  "harp_fft": 2.5274531841278076,
+  "harp_fft@": "lr=0.003,exit_alpha=0.001"
+ }
+]

@@ -169,7 +169,7 @@ Every statement is proved in the appendix of the paper, which runs to more than 
 > every number below.
 
 We compare HARP with seven optimizers on identical models: Adam (AdamW), RMSprop, SGD with Nesterov momentum (SGD-N),
-Lion, full-batch L-BFGS, Adam started from the highest peaks of the training periodogram (Adam+P), and Adam with a
+Lion, full-batch L-BFGS, Adam started from the highest peaks of the training periodogram (Adam+P), and Adam+P with a
 hundred times smaller step for the frequencies (Adam-2s).
 
 ### Controlled experiments
@@ -206,6 +206,9 @@ on the standardized scale (lower is better).
 HARP lowers the geometric-mean test MSE by 33% against the best baseline. Its largest gains come on long records
 with several periodicities (half-hourly electricity, monthly temperature, quarterly gas); its largest losses on short
 records, where the extra units it finds model a change of the seasonal amplitude inside the training window.
+
+Adam+P and Adam-2s start from the highest peaks of the training periodogram; the others, HARP included, start from
+random frequencies. [Periodogram start](#periodogram-start) compares the two starts.
 
 <details>
 <summary><b>Test MSE on every series</b></summary>
@@ -288,6 +291,32 @@ leak through the random mask; it gains most on 1.5.02 (+3.5 dB) and 1.4.08 (+1.1
 
 </details>
 
+### Periodogram start
+
+HARP+P is HARP started from the same periodogram peaks as Adam+P; everything else is unchanged.
+
+<table align="center">
+  <tr>
+    <th rowspan="2"></th>
+    <th colspan="2">Classic time series<br><sub>geometric-mean test MSE ↓</sub></th>
+    <th colspan="2">Periodic textures<br><sub>mean PSNR (dB) ↑</sub></th>
+  </tr>
+  <tr>
+    <th>random start</th><th>periodogram start</th><th>random start</th><th>periodogram start</th>
+  </tr>
+  <tr>
+    <td>Adam</td><td align="center">4.10</td><td align="center">2.74</td><td align="center">16.70</td><td align="center">19.74</td>
+  </tr>
+  <tr>
+    <td><b>HARP</b></td><td align="center">1.33</td><td align="center"><b>1.14</b></td><td align="center">19.78</td><td align="center"><b>19.93</b></td>
+  </tr>
+</table>
+
+The start helps Adam far more than HARP, whose exits find the peaks during training: it lowers the geometric-mean
+test MSE of Adam by 33% and that of HARP by 14% on the series, and adds 3.0 dB to Adam and 0.15 dB to HARP on the
+textures. From the same start, HARP+P is more than 3% better than Adam+P on 13 of the 20 series and worse on 5; on
+the textures the two stay close, with HARP+P better on 6 and worse on 7 by more than 0.13 dB.
+
 ### Cost
 
 On one CPU thread, the median run takes 56 s on a series and 372 s on a texture with HARP, against 13 s and 40 s with
@@ -362,6 +391,7 @@ python scripts/download_data.py timeseries textures     # public data sets -> da
 bash scripts/reproduce_controlled.sh                    # Figure 2: 72 runs
 JOBS=8 bash scripts/reproduce_timeseries.sh             # Table 1: 1,480 runs
 JOBS=8 bash scripts/reproduce_textures.sh               # Table 2: 318 runs
+JOBS=8 bash scripts/reproduce_periodogram_start.sh      # HARP+P: 242 runs
 ```
 
 All runs use the CPU. [`experiments/sweep.py`](experiments/sweep.py) runs the selection and the final runs of one
@@ -378,6 +408,7 @@ python experiments/timeseries.py --series nottem --opt harp --lr 0.03 --exit_alp
 | Controlled experiments | `experiments/mechanism.py` | 72 | invariance, efficiency, trajectories, ablation |
 | Classic time series | `experiments/timeseries.py` | 1,480 | 20 series × 66 configurations, then 20 × 8 final runs |
 | Periodic textures | `experiments/texture.py` | 318 | 3 tuning textures × 66 configurations, then 15 × 8 final runs |
+| Periodogram start (HARP+P) | both | 242 | 9 configurations per tuning item, then one final run per item |
 
 Data: [`data/DATA.md`](data/DATA.md) lists the sources; nothing is tracked in the repository.
 

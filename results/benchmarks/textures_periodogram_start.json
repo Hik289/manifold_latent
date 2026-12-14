@@ -1,0 +1,77 @@
+[
+ {
+  "data": "1.1.10",
+  "harp_fft": 16.286169986941246,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.1.12",
+  "harp_fft": 21.609479554774587,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.2.04",
+  "harp_fft": 14.780986175456725,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.2.10",
+  "harp_fft": 13.414193570756101,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.2.12",
+  "harp_fft": 14.544560436887224,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.3.05",
+  "harp_fft": 17.81041927952382,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.3.10",
+  "harp_fft": 17.37424253570307,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.4.01",
+  "harp_fft": 19.79538633171049,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.4.04",
+  "harp_fft": 24.883305937302588,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.4.08",
+  "harp_fft": 24.347210237141503,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.4.09",
+  "harp_fft": 23.08032129335193,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.5.01",
+  "harp_fft": 26.276061713640907,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.5.02",
+  "harp_fft": 24.35881139884268,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.5.06",
+  "harp_fft": 21.064437622894808,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ },
+ {
+  "data": "1.1.05",
+  "harp_fft": 19.337332578962364,
+  "harp_fft@": "lr=0.03,exit_alpha=0.05"
+ }
+]
