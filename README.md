@@ -28,9 +28,9 @@
 </div>
 
 <p align="center">
-  <img src="assets/harp_overview.png" width="100%" alt="Three panels above a strip of four steps. (a) Gradient steps on a raw frequency: the loss of one frequency is a constant minus the residual periodogram, a ribbon with a side lobe every 2 pi over T; an orange sphere stalls in the nearest side lobe, while the true frequency sits at the bottom of a deep well. (b) HARP on the Euclidean cone: under the Gauss-Newton metric a unit is a point of a cone over a flat base; adaptive steps move units within the base, units far apart are joined only through the apex, where the idle units sit, and the steepest exit from the apex leads to the highest peak of the residual periodogram. (c) The residual periodogram: a unit exits at a peak that Fisher's g test finds significant. Bottom: one iteration of HARP, namely a step in the base chart, phase transport, a scan every K steps, and moves through the apex (exit, return, merge).">
+  <img src="assets/harp_overview.png" width="100%" alt="HARP on the frequency-phase cone. A unit is a point of a Euclidean cone with its apex at r = 0, and blue pins on the rim show the residual periodogram P. Step: a teal arrow moves a unit along the rim to the frequency nu plus. One inset shows the trust region of radius Delta = 0.25 that caps the proposal of Adam; another shows phase transport on the phase cylinder, which keeps the centered phase fixed. Return: a dashed blue arrow takes a unit with low partial power to the apex. Exit: a solid purple arrow leaves the apex for the highest peak omega star, found by a scan every K steps in the first 75% of training; if the peak is accepted, the amplitude is refitted.">
 </p>
-<p align="center"><sub><b>Figure 1. HARP at a glance.</b> <b>(a)</b> The loss of one raw frequency has a local optimum in every Rayleigh unit 2π/<i>T</i>, and gradient steps stay in the lobe where they start. <b>(b)</b> Under the Gauss–Newton metric, a unit is a point of a Euclidean cone: HARP steps in its flat base and moves units through the apex, where the idle units sit. <b>(c)</b> The steepest way out of the apex leads to the highest significant peak of the residual periodogram. <b>Bottom:</b> one iteration of HARP.</sub></p>
+<p align="center"><sub><b>Figure 1. Steps and moves of HARP.</b> A unit is a point of a Euclidean cone: its amplitude <i>r</i> is the distance to the apex; its phase <i>φ<sup>c</sup></i> at the center of the data and its frequency <i>ν̃</i> in Rayleigh coordinates give the direction. Pins show the residual periodogram <i>P</i>, the power left unexplained at each frequency. <b>Step</b> (teal, magnified in the insets): Adam moves <i>ν̃</i> by at most Δ, and phase transport keeps <i>φ<sup>c</sup></i> fixed. <b>Moves</b> (every <i>K</i> steps): a unit with low partial power (dot on its pin) returns to the apex (dashed), and an idle unit exits along the steepest ray (solid) to the highest peak <i>ω</i><sup>★</sup> if Fisher's <i>g</i> test finds it significant. Steps climb the nearest lobe of <i>P</i>; moves reach the others.</sub></p>
 
 > **TL;DR.** HARP trains the frequencies of oscillatory units (Fourier features, harmonic regression, sinusoidal
 > layers) in the Gauss–Newton geometry of a sum of sinusoids. Each unit lives on a Euclidean cone whose apex holds the
@@ -100,7 +100,7 @@ ds^2=\tfrac12\Bigl(dr^2+r^2\bigl(d\varphi^{c\,2}+d\tilde\nu^\top d\tilde\nu\bigr
 a Euclidean cone over a flat base. Its distance is
 $`d^2=\tfrac12\bigl(r_1^2+r_2^2-2r_1r_2\cos\min(d_B,\pi)\bigr)`$, so two units whose base distance exceeds $`\pi`$,
 about $`\sqrt3`$ Rayleigh units, are joined only through the apex $`r=0`$, and the steepest way out of the apex, with
-slope $`-\sqrt{2P(\nu)}`$, leads to the highest peak of the residual periodogram.
+slope $`\partial_r\mathcal L=-\sqrt{P(\nu)}`$, leads to the highest peak of the residual periodogram.
 
 **Adam in the base chart.** HARP centers the frequency gradient at the middle of the window, whitens it into
 Rayleigh coordinates, and takes an Adam step there:
@@ -146,7 +146,7 @@ Every statement is proved in the appendix of the paper, which runs to more than 
 - **The cone.** Under the Gauss–Newton metric, a unit is a point of a Euclidean cone over a flat base; the cone is a
   complete CAT(0) space, and its geodesics between frequencies more than $`\sqrt3`$ Rayleigh units apart pass through
   the apex.
-- **The apex.** The slope of the loss along a ray out of the apex is at least $`-\sqrt{2P(\nu)}`$, with equality at
+- **The apex.** The slope $`\partial_r\mathcal L`$ along a ray out of the apex is at least $`-\sqrt{P(\nu)}`$, with equality at
   the optimal phase, and the residual periodogram equals the profile-likelihood decrease of a new unit up to terms of
   the size of the window's leakage.
 - **Equivariance.** For $`x'=Mx+v`$ with $`M`$ diagonal, the iterates of HARP on $`(x',y)`$ compute the same function
